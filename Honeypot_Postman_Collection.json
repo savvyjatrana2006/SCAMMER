@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Agentic Honeypot API Testing Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Test Scam Detection (First Message)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "YOUR_SECRET_API_KEY"
+          }
+        ],
+        "url": {
+          "raw": "https://honeypot-api.onrender.com/honeypot",
+          "protocol": "https",
+          "host": [
+            "honeypot-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "honeypot"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sessionId\": \"postman-session-001\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Your bank account will be blocked today. Verify immediately.\",\n    \"timestamp\": \"2026-01-21T10:15:30Z\"\n  },\n  \"conversationHistory\": [],\n  \"metadata\": {\n    \"channel\": \"SMS\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Test Multi-Turn Follow-up Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "YOUR_SECRET_API_KEY"
+          }
+        ],
+        "url": {
+          "raw": "https://honeypot-api.onrender.com/honeypot",
+          "protocol": "https",
+          "host": [
+            "honeypot-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "honeypot"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sessionId\": \"postman-session-001\",\n  \"message\": {\n    \"sender\": \"scammer\",\n    \"text\": \"Share your UPI ID to avoid account suspension.\",\n    \"timestamp\": \"2026-01-21T10:17:10Z\"\n  },\n  \"conversationHistory\": [\n    {\n      \"sender\": \"scammer\",\n      \"text\": \"Your bank account will be blocked today. Verify immediately.\",\n      \"timestamp\": \"2026-01-21T10:15:30Z\"\n    },\n    {\n      \"sender\": \"user\",\n      \"text\": \"Why will my account be blocked?\",\n      \"timestamp\": \"2026-01-21T10:16:10Z\"\n    }\n  ],\n  \"metadata\": {\n    \"channel\": \"SMS\",\n    \"language\": \"English\",\n    \"locale\": \"IN\"\n  }\n}"
+        }
+      }
+    }
+  ]
+}
